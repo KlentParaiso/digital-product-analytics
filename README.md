@@ -1,134 +1,121 @@
 # Digital Product Analytics & User Conversion Intelligence
 
-End-to-end product analytics on 4.3 million real (obfuscated) GA4 e-commerce events: BigQuery modelling, Python EDA and a
-four-page Power BI dashboard. The aim is to find where an online store loses buyers and what to fix first across
-**engagement, purchase conversion, checkout and retention**.
+**Author:** Klent Paraiso · [LinkedIn](https://linkedin.com/in/klentparaiso)
 
-**[Business case study](reports/case_study.md)** · **[Dashboard guide](dashboard/README.md)** ·
-**[Validation and testing](reports/validation_and_testing.md)** · **[Data source and permissions](docs/data_source.md)**
+## Overview
+This project studies how visitors to an online store browse, buy and come back. It uses three months of real (but
+anonymised and partly scrambled) website data from Google's merchandise store: 4.3 million recorded actions such as page
+views, add-to-cart clicks and purchases. The goal is to show where the store loses potential buyers and which fixes
+should come first.
 
-## Business objective
-1. Where in the journey (product view → cart → checkout → purchase) is the largest loss, and does it differ by device?
-2. Does session-level reporting misstate conversion or channel performance?
-3. How well are new users retained, and how valuable are repeat buyers?
-4. Which actions should come first, and which KPIs should track them?
+## Business problem and objectives
+Most visitors leave without buying. Before spending on marketing or redesigns, a business needs to know where people drop
+out and whether its reports can be trusted. This project answers four questions:
 
-## Headline KPIs
-Source: Google Merchandise Store GA4 export, 2020-11-01 to 2021-01-31. All values were executed in BigQuery and reconciled
-across phases (see [validation](reports/validation_and_testing.md)).
+1. At which step (viewing a product, adding to cart, checkout, purchase) does the store lose the most shoppers, and does
+   it differ between desktop and mobile?
+2. Do standard reports, which judge each visit on its own, understate sales or credit the wrong marketing channels?
+3. How many new visitors come back, and how valuable are repeat buyers?
+4. Which actions should come first, and how should success be measured?
 
-| KPI | Value | KPI | Value |
-|---|---:|---|---:|
-| Events | 4,295,584 | Eligible transactions | 4,436 |
-| Users (device/browser) | 270,154 | Revenue (eligible transactions) | $306,678 |
-| Sessions | 360,129 | Average order value | $69.13 |
-| Session conversion | 1.12% | User conversion | 1.37% |
-| Product view → add to cart (sessions) | 19.7% | Strict checkout completion | 52.3% |
-| 7-day user purchase rate (ordered journey) | 3.76% | Buyers who finish in a later session | 37.2% |
-| Retention D1 exact day / D1–7 any day | 4.40% / 7.86% | Repeat purchasers (share of revenue) | 11.8% (24.7%) |
+## Headline results
+Period: 1 November 2020 to 31 January 2021. Every figure comes from queries that were run and cross-checked
+([validation record](reports/validation_and_testing.md)).
 
-Definitions: [docs/cleaning_and_kpis.md](docs/cleaning_and_kpis.md#kpi-definitions). Financial KPIs count only
-*eligible* transactions: valid, de-duplicated IDs, without cross-user or revenue conflicts.
+| Measure | Result |
+|---|---:|
+| Recorded actions (events) | 4,295,584 |
+| Website visits (sessions) | 360,129 |
+| Visitors (devices or browsers) | 270,154 |
+| Valid orders | 4,436 |
+| Revenue from valid orders | $306,678 |
+| Average order value | $69.13 |
+| Visits that end in a purchase | 1.12% |
+| Visitors who buy | 1.37% |
+| Product-page visits that add to cart | 19.7% |
+| Checkouts completed (view → cart → checkout in one visit) | 52.3% |
+| Shoppers who buy within 7 days of first viewing a product | 3.76% |
+| Buyers who complete the purchase on a later visit | 37.2% |
+| New visitors who return within their first week | 7.86% |
+| Repeat buyers (their share of revenue) | 11.8% (24.7%) |
+
+"Valid orders" exclude invalid, duplicate or conflicting transaction records. Exact definitions are in
+[KPI definitions](docs/cleaning_and_kpis.md#kpi-definitions).
 
 ## Key findings
-1. **Product view → cart is the largest loss.** Only 19.7% of 77,020 product-view sessions add to cart, almost identically on
-   desktop and mobile.
-2. **Session funnels understate conversion.** 37.2% of 7-day buyers complete their purchase in a later session.
-3. **Checkout loses most sessions before shipping.** 57.6% of checkout sessions reach the shipping step. Purchases (52.3%)
-   exceed payment-step sessions (45.0%), which points to tracking gaps.
-4. **Attribution is distorted.** 59.9% of Referral session revenue ($99,900) comes from the store's own domains.
-   "Unknown" covers 28.3% of sessions. First-user acquisition rates are similar across channels (1.23–1.50%).
-5. **Revenue is holiday-driven.** December produced 51.5% of revenue. January session conversion halved (1.52% → 0.71%), and
-   AOV fell from $74.00 to $63.51 between November and January.
-6. **Early retention is weak.** Exact D7 is 0.67% but range D1–7 is 7.86%, so exact-day metrics understate return. Late-December
-   cohorts retain worst.
-7. **Repeat buyers are few but valuable.** 11.8% of buyers produce 24.7% of revenue, but 57% of second orders come within 24 h,
-   which suggests split orders rather than loyalty.
+| # | Finding | Evidence | What it means for the business |
+|---|---|---|---|
+| 1 | The product page is the biggest leak | Only 19.7% of 77,020 product-page visits add to cart, on desktop and mobile alike | The page itself needs work, not one device |
+| 2 | Visit-by-visit reports understate sales | 37.2% of buyers (788 of 2,119) complete the purchase on a later visit | Many "abandoned" visits are delayed purchases worth recovering |
+| 3 | Checkout loses most people before shipping | 57.6% of 5,416 checkout visits reach the shipping step; purchases (52.3%) exceed payment-step visits (45.0%), so some steps are not tracked | Show costs earlier and fix event tracking |
+| 4 | Marketing channel reports are unreliable | 59.9% of "Referral" revenue ($99,900) comes from the store's own websites; 28.3% of visits have an unknown source | Do not move marketing budget on these reports yet |
+| 5 | Sales depend on the holidays | December produced 51.5% of revenue; visit conversion fell from 1.52% (Dec) to 0.71% (Jan); average order value fell from $74.00 (Nov) to $63.51 (Jan) | January needs its own demand plan |
+| 6 | Few new visitors return | 4.40% return the next day; 7.86% return at some point in their first week. Late-December visitors return least | Engage new visitors in their first week |
+| 7 | Repeat buyers matter, but some are split orders | 11.8% of buyers produce 24.7% of revenue, but 57% of second orders come within 24 hours | Separate split orders before building loyalty targets |
 
-## Recommendations (prioritised)
-1. **Fix measurement:** add referral exclusions, enforce UTM tagging and audit checkout event coverage before reallocating
-   channel budgets.
-2. **Raise product page → cart conversion:** A/B test price/shipping visibility and add-to-cart prominence.
-3. **Reduce pre-shipping abandonment:** show shipping costs earlier and send 7-day abandoned-checkout reminders.
-4. **Report the 7-day user funnel** alongside the session funnel as a primary conversion KPI.
-5. **Run a first-week (D1–7) lifecycle programme** and a post-holiday demand plan.
-6. **Build a repeat-purchase programme** once split orders are separated from genuine repeats.
+## Recommendations
+In priority order. Each needs testing before full rollout, because these results show patterns, not proven causes.
 
-Evidence, limitations and success metrics: [reports/case_study.md](reports/case_study.md).
+| Priority | Action | Success measure |
+|---|---|---|
+| 1 | Fix measurement: stop the store's own sites counting as referrals, tag campaign links consistently, and audit checkout tracking | Self-referral revenue near 0%; fewer unknown-source visits |
+| 2 | Test product-page changes: clearer price and shipping information, more visible add-to-cart button | Share of product-page visits that add to cart |
+| 3 | Show shipping costs earlier and send reminders within 7 days of an abandoned checkout | Checkout-to-shipping rate; 7-day purchase rate |
+| 4 | Report the 7-day shopper funnel next to the visit-based funnel | 7-day purchase rate as a main KPI |
+| 5 | Run a first-week programme for new visitors and plan January demand | First-week return rate by first-visit week; January conversion |
+| 6 | Build a repeat-purchase programme once split orders are identified | 30-day repeat rate on genuine orders |
+
+The full reasoning, evidence and limitations are in the **[business case study](reports/case_study.md)**.
 
 ## Dashboard
-A Power BI Project (`dashboard/DigitalProductAnalytics.pbip`) with four pages: Executive Overview, Conversion & Checkout,
-Acquisition & Engagement, and Retention & Customer Behavior. It has date, device and channel slicers and sidebar navigation.
-Panels marked *fixed period* do not respond to filters.
+A four-page Power BI dashboard: **Executive Overview**, **Conversion & Checkout**, **Acquisition & Engagement**, and
+**Retention & Customer Behavior**. Users can filter by date, device and channel. Panels marked *fixed period* summarise
+the whole three months and do not change with filters.
 
-Dashboard screenshots and the Python EDA charts (`reports/figures/`) are not published, because the dataset's terms do
-not explicitly allow redistributing derived data (see [data rights](#license-and-data-rights)). Rebuild them locally
-with the steps below. Page contents: [dashboard/README.md](dashboard/README.md#pages).
+Screenshots and charts are not published here, because Google's terms for this dataset do not explicitly allow sharing
+material derived from it (see [data rights](#data-limitations-licensing-and-ai-assistance)). The dashboard can be rebuilt
+locally; page contents and testing steps are in the [dashboard guide](dashboard/README.md).
 
-## Architecture
-```text
-bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*   (92 daily shards, raw data never leaves BigQuery)
-   │ sql/transform   CTAS tables: events_clean · sessions · transactions · users
-   ▼ sql/models      views: dim_date, mdl_* (internal), rpt_* (reporting layer)
-   │ sql/eda, sql/export  ──► src/run_sql.py: dry-run first, 20 GiB per-query cap, refuses user-level output
-   ▼
-reports/query_outputs/*.csv · data/powerbi/*.csv   (aggregates only; kept local, git-ignored)
-   │ src/eda_analysis.py ──► reports/figures/*.png, eda_rates.csv
-   └ dashboard/build_pbip.py ──► Power BI Project (TMDL model + PBIR report) ──► dashboard/validate_pbip.py
-```
-The model separates units (events, users, sessions, transactions) and uses ordered funnels rather than independent event
-counts. Retention windows account for left- and right-censoring. Details: [docs/data_model.md](docs/data_model.md).
+## Methodology and technology
+1. **Clean:** raw events were cleaned in Google BigQuery (a cloud data warehouse). Visits, visitors and orders were counted
+   separately, and duplicate or invalid orders were removed.
+2. **Model:** reporting tables were built with SQL, including step-by-step funnels that follow each visit or shopper in
+   order, rather than adding up page counts.
+3. **Analyse:** Python (pandas) calculated rates, checked totals and produced charts. Return rates are measured only for
+   visitors whose first visit was observed, and only over periods fully covered by the data.
+4. **Report:** a Power BI dashboard, generated from code and checked automatically against the SQL results.
 
-## Technology
-BigQuery Sandbox (GoogleSQL, no billing) · Python 3 (pandas, matplotlib, google-cloud-bigquery) · Power BI Desktop (PBIP:
-TMDL + PBIR) · Git/GitHub. The total cost was zero: about 11.6 GiB of the 1 TiB monthly query allowance and 1.35 GiB of storage.
+**Tools:** BigQuery (SQL, free Sandbox tier) · Python (pandas, matplotlib) · Power BI · Git/GitHub
 
-## Repository
-```text
-sql/profiling/  Phase 1 profiling (schema, quality, transactions)     docs/        data source, KPIs, data model
-sql/transform/  Phase 2 cleaned tables + validation                    reports/     phase reports, case study, validation
-sql/models/     Phase 3 views + validation                             dashboard/   PBIP, theme, generator, validators
-sql/eda/        Phase 4 aggregate analyses                             .env.example project ID template
-sql/export/     reporting views (Power BI inputs)                      src/         run_sql.py (BigQuery runner), eda_analysis.py
-```
-Generated locally and git-ignored: `reports/query_outputs/`, `data/powerbi/`, `reports/figures/`, `docs/images/`.
+## Documentation and reproduction
+| Document | Contents |
+|---|---|
+| [Business case study](reports/case_study.md) | Evidence, priorities and limitations for decision-makers |
+| [EDA findings](reports/04_eda_findings.md) | Detailed analysis with denominators |
+| [Validation and testing](reports/validation_and_testing.md) | Automated checks and manual dashboard tests |
+| [Architecture and reproduction](docs/reproduction.md) | Data pipeline, repository layout and step-by-step rebuild |
+| [Data source](docs/data_source.md) · [KPI definitions](docs/cleaning_and_kpis.md) · [Data model](docs/data_model.md) | Technical reference |
+| [Dashboard guide](dashboard/README.md) | Opening, refreshing and testing the Power BI project |
+| Phase reports: [profiling](reports/01_profiling_report.md) · [cleaning](reports/02_cleaning_report.md) · [modelling](reports/03_modeling_report.md) | Earlier project stages |
 
-## Reproduce
-Requirements: a Google account, the BigQuery Sandbox (no billing), Python 3.10+, and Power BI Desktop (Windows).
-```powershell
-# 1. Authenticate with Application Default Credentials (no service-account keys)
-winget install --id Google.CloudSDK -e
-gcloud auth application-default login
-gcloud auth application-default set-quota-project YOUR_PROJECT_ID
+## Data limitations, licensing and AI assistance
+**Limitations**
+- The data is Google's **obfuscated** sample: values are realistic but altered, so figures show patterns, not the store's
+  real performance. Some totals do not fully reconcile (for example, more purchases than payment steps).
+- A "visitor" is a device or browser, not a person, so people using several devices are counted more than once and
+  return rates are understated.
+- Three holiday-heavy months cannot separate seasonal effects from longer-term trends.
+- The results are associations, not proven causes. Full list: [data limitations](docs/data_source.md#limitations).
 
-# 2. Project ID: SQL uses the {{PROJECT_ID}} placeholder; run_sql.py fills it from GCP_PROJECT_ID
-Copy-Item .env.example .env        # then edit .env (git-ignored): GCP_PROJECT_ID=your-project-id
+**Privacy and data rights**
+- Raw and visitor-level data stay in BigQuery. This repository contains code, SQL and documentation only. Data tables,
+  charts and screenshots built from the dataset are kept private, because no official Google page states terms for
+  redistributing it ([sources and decision](docs/data_source.md#publication-permissions)). The documentation quotes
+  summary statistics with attribution to Google's public dataset.
+- Original code and documentation: [MIT License](LICENSE). The licence does not cover the dataset or data derived from
+  it. Google, Google Analytics and Power BI are trademarks of their respective owners.
 
-# 3. Environment
-python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
-
-# 4. BigQuery: each command dry-runs first; add --execute to run
-python src/run_sql.py --execute "sql/transform/0[0-6]_*.sql"    # tables (expire after 60 days in Sandbox)
-python src/run_sql.py --execute "sql/models/*.sql"              # views + validation
-python src/run_sql.py --execute "sql/eda/*.sql"                 # -> reports/query_outputs/
-python src/run_sql.py --execute --out-dir data/powerbi "sql/export/*.sql"
-
-# 5. Python EDA and Power BI Project
-python src/eda_analysis.py
-python dashboard/build_pbip.py --local; python dashboard/validate_pbip.py
-```
-Open `dashboard/DigitalProductAnalytics.pbip` in Power BI Desktop and click **Refresh**. `--local` writes this machine's
-`data/powerbi/` path into the `DataFolder` parameter. The committed model holds a placeholder path, so rebuild without
-`--local` before committing. To run SQL in the BigQuery console instead, replace `{{PROJECT_ID}}` with your project ID.
-
-## Data, privacy and limitations
-- Raw events and user- or session-level rows stay in BigQuery, and the runner refuses to export `user_pseudo_id`.
-  The repository holds SQL, code and documentation; aggregated outputs stay local. No credentials or project IDs are stored here.
-- The data is Google's **obfuscated** sample. Absolute values are illustrative, and internal consistency is limited.
-  `user_pseudo_id` identifies a device or browser, not a person. Three holiday-heavy months cannot separate seasonality from trend.
-- Results are associations, not causal effects. Full list: [docs/data_source.md](docs/data_source.md#limitations).
-
-## AI-assisted development
+**AI assistance**
 Built with Claude Code (Anthropic) under the author's direction. The AI drafted the SQL, Python, Power BI generator and
 documentation. The author:
 - ran every BigQuery query;
@@ -136,12 +123,4 @@ documentation. The author:
 - reviewed the output.
 
 Every reported number comes from executed queries or from scripts run on their outputs. Automated and manual checks are
-recorded separately in [reports/validation_and_testing.md](reports/validation_and_testing.md).
-
-## License and data rights
-The original code and documentation are licensed under the [MIT License](LICENSE). The licence does **not** cover the
-source dataset or data derived from it. No official page we could read states terms for redistributing
-`ga4_obfuscated_sample_ecommerce`, so derived files (CSVs, charts, screenshots) are not published. The documentation
-quotes summary statistics from the analysis, with attribution to Google's public dataset. Sources and decision:
-[publication permissions](docs/data_source.md#publication-permissions). Google, Google Analytics and Power BI are
-trademarks of their respective owners.
+recorded separately in the [validation record](reports/validation_and_testing.md).
