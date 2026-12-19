@@ -1,0 +1,57 @@
+table retention_cohort_matrix
+	lineageTag: 3501a139-68fd-564e-afad-717954a473f2
+
+	column cohort_users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 918a3f58-4fb8-5cdb-a673-76e9ccd0b678
+		summarizeBy: none
+		sourceColumn: cohort_users
+
+	column window
+		dataType: string
+		lineageTag: 77eb2532-699b-584d-bbde-1f4a7855d955
+		summarizeBy: none
+		sourceColumn: window
+		sortByColumn: window_order
+
+	column window_order
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: eb5fc2a8-673e-581a-bbac-fedc7e8f5b7f
+		summarizeBy: none
+		sourceColumn: window_order
+
+	column eligible
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: f259f635-852f-5146-b64d-cb7da582b282
+		summarizeBy: none
+		sourceColumn: eligible
+
+	column retained
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: fe4d396a-6804-53c0-a261-855cc8b65b5d
+		summarizeBy: none
+		sourceColumn: retained
+
+	column cohort_week_label
+		dataType: string
+		lineageTag: 5179e7e0-7f5c-53d9-b678-02ca1d2e5930
+		summarizeBy: none
+		sourceColumn: cohort_week_label
+
+	partition retention_cohort_matrix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "retention_cohort_matrix.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"cohort_users", Int64.Type}, {"window", type text}, {"window_order", Int64.Type}, {"eligible", Int64.Type}, {"retained", Int64.Type}, {"cohort_week_label", type text}}, "en-US")
+				in
+				    Typed

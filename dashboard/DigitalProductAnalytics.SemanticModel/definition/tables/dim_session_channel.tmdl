@@ -1,0 +1,12 @@
+table dim_session_channel
+	lineageTag: c838d453-a4f5-5b40-9bdc-ab686f4a767c
+
+	column session_channel
+		dataType: string
+		lineageTag: a9617246-f167-5449-a673-6fa26d737694
+		summarizeBy: none
+		sourceColumn: session_channel
+
+	partition dim_session_channel = m
+		mode: import
+		source = #table(type table [session_channel = text], {{"Affiliates"}, {"Direct"}, {"Email"}, {"Organic Search"}, {"Other (obfuscated)"}, {"Paid Search"}, {"Referral"}, {"Unknown"}})

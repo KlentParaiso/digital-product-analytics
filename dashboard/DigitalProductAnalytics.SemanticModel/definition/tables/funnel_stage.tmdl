@@ -1,0 +1,20 @@
+table funnel_stage
+	lineageTag: abf1e578-f4bc-53ce-880f-fcebecae94d7
+
+	column stage
+		dataType: string
+		lineageTag: 35570d80-f244-5612-b543-c8dd7215c660
+		summarizeBy: none
+		sourceColumn: stage
+		sortByColumn: stage_order
+
+	column stage_order
+		dataType: int64
+		isHidden
+		lineageTag: 04d7ea22-fdde-5694-83d0-1d1455087a41
+		summarizeBy: none
+		sourceColumn: stage_order
+
+	partition funnel_stage = m
+		mode: import
+		source = #table(type table [stage = text, stage_order = Int64.Type], {{"View item", 1}, {"Add to cart", 2}, {"Begin checkout", 3}, {"Purchase", 4}})

@@ -1,0 +1,12 @@
+table dim_device
+	lineageTag: 552333bb-de3d-56a7-8527-f64fd39d2557
+
+	column device_category
+		dataType: string
+		lineageTag: 73e02eda-d1fd-50f3-a8b3-14f10cd19182
+		summarizeBy: none
+		sourceColumn: device_category
+
+	partition dim_device = m
+		mode: import
+		source = #table(type table [device_category = text], {{"desktop"}, {"mobile"}, {"tablet"}})

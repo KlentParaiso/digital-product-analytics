@@ -1,0 +1,12 @@
+table dim_acquisition_channel
+	lineageTag: da4cf007-d573-51da-b361-2f532795bd90
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: 2f740eb3-0f11-51a2-8877-01aa18582f1c
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	partition dim_acquisition_channel = m
+		mode: import
+		source = #table(type table [acquisition_channel = text], {{"Direct"}, {"Organic Search"}, {"Other (obfuscated)"}, {"Paid Search"}, {"Referral"}, {"Unknown"}})

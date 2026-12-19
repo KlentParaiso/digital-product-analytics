@@ -1,0 +1,98 @@
+table journey_7d
+	lineageTag: 8135d46b-5ffc-5e43-8c9d-8161b5a3029a
+
+	column seg
+		dataType: string
+		lineageTag: 9248a422-399d-514f-8673-c126825a7676
+		summarizeBy: none
+		sourceColumn: seg
+
+	column anchored_users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 29b9ed65-729e-57d4-8cd1-325c5c4f07bd
+		summarizeBy: none
+		sourceColumn: anchored_users
+
+	column eligible_users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 8fdf18a7-3ac0-549b-98f8-80c077ab7758
+		summarizeBy: none
+		sourceColumn: eligible_users
+
+	column cart_7d
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 19f8e1e3-7f5d-5d5a-ba94-e11175857d7c
+		summarizeBy: none
+		sourceColumn: cart_7d
+
+	column checkout_7d
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 4bb05226-0a67-5d54-85c4-55957cad0239
+		summarizeBy: none
+		sourceColumn: checkout_7d
+
+	column purchase_7d
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 4dbf3cff-0179-5264-a1e7-5b2af431a5ac
+		summarizeBy: none
+		sourceColumn: purchase_7d
+
+	column purchase_kpi_7d
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 8d4ff22b-45f2-5df6-9a39-a96ab73d9375
+		summarizeBy: none
+		sourceColumn: purchase_kpi_7d
+
+	column purchase_same_session
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 6ce47c4a-806e-575f-b456-1176fba0fbff
+		summarizeBy: none
+		sourceColumn: purchase_same_session
+
+	column purchase_cross_session
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 33efad1e-a097-52a7-8639-9cdb0018d748
+		summarizeBy: none
+		sourceColumn: purchase_cross_session
+
+	column median_hours_view_to_purchase
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: e0b471c7-c887-52cc-93fa-c8b909a45e45
+		summarizeBy: none
+		sourceColumn: median_hours_view_to_purchase
+
+	column avg_sessions_in_window_purchasers
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: ec2d5831-16e2-56a1-b04d-287aaca18755
+		summarizeBy: none
+		sourceColumn: avg_sessions_in_window_purchasers
+
+	partition journey_7d = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "journey_7d.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"seg", type text}, {"anchored_users", Int64.Type}, {"eligible_users", Int64.Type}, {"cart_7d", Int64.Type}, {"checkout_7d", Int64.Type}, {"purchase_7d", Int64.Type}, {"purchase_kpi_7d", Int64.Type}, {"purchase_same_session", Int64.Type}, {"purchase_cross_session", Int64.Type}, {"median_hours_view_to_purchase", type number}, {"avg_sessions_in_window_purchasers", type number}}, "en-US")
+				in
+				    Typed

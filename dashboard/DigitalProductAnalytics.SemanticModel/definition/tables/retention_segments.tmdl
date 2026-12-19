@@ -1,0 +1,62 @@
+table retention_segments
+	lineageTag: 1a59d363-4319-5cc1-b270-d98cf863f3cc
+
+	column dim
+		dataType: string
+		lineageTag: 1a8087b9-8fbe-5e08-949d-f89d351e5a0d
+		summarizeBy: none
+		sourceColumn: dim
+
+	column seg
+		dataType: string
+		lineageTag: 766ae95a-2d0d-5e1b-83ed-3d310cf70920
+		summarizeBy: none
+		sourceColumn: seg
+
+	column cohort_users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: b07b75b8-168d-5fc2-8ee0-f106539ea68f
+		summarizeBy: none
+		sourceColumn: cohort_users
+
+	column window
+		dataType: string
+		lineageTag: ce514dea-f787-5cfe-a57b-d64c023d2f23
+		summarizeBy: none
+		sourceColumn: window
+
+	column window_order
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: d9887e56-b143-521d-b537-0b6dec7b2862
+		summarizeBy: none
+		sourceColumn: window_order
+
+	column eligible
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 022dd43a-8747-5df1-8351-4b276f90d531
+		summarizeBy: none
+		sourceColumn: eligible
+
+	column retained
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: b9f5a159-3ba6-5ed5-9f3c-8337cd8a255b
+		summarizeBy: none
+		sourceColumn: retained
+
+	partition retention_segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "retention_segments.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"dim", type text}, {"seg", type text}, {"cohort_users", Int64.Type}, {"window", type text}, {"window_order", Int64.Type}, {"eligible", Int64.Type}, {"retained", Int64.Type}}, "en-US")
+				in
+				    Typed

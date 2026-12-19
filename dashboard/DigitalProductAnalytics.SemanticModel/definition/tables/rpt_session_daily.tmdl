@@ -1,0 +1,135 @@
+table rpt_session_daily
+	lineageTag: 45bb85db-2ed0-5fe6-8cc8-bcbc2752bc27
+
+	column session_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4381db32-fa3d-57d2-bcce-c2c79f0228d4
+		summarizeBy: none
+		sourceColumn: session_date
+
+	column device_category
+		dataType: string
+		lineageTag: a3ca55eb-697e-5fff-b84a-0997d619f723
+		summarizeBy: none
+		sourceColumn: device_category
+
+	column session_channel
+		dataType: string
+		lineageTag: 00769e27-8d03-5132-8d04-10b3176ffba8
+		summarizeBy: none
+		sourceColumn: session_channel
+
+	column sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: fa0e7a69-c15b-58b4-adaa-63e32d7b3332
+		summarizeBy: none
+		sourceColumn: sessions
+
+	column engaged_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: e85a6c46-70b8-5576-866b-cd82ec4636e9
+		summarizeBy: none
+		sourceColumn: engaged_sessions
+
+	column first_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: c7083c2c-0b76-5f80-a486-72d30cd098b5
+		summarizeBy: none
+		sourceColumn: first_sessions
+
+	column sessions_without_session_start
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ab9e0d9a-1628-581b-a8ba-f4085e7c673a
+		summarizeBy: none
+		sourceColumn: sessions_without_session_start
+
+	column events
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 99ac7e99-7ba7-5b03-91b7-aa4329749d54
+		summarizeBy: none
+		sourceColumn: events
+
+	column page_views
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 82a3c32e-500e-5c68-930e-4bbc4ed083c8
+		summarizeBy: none
+		sourceColumn: page_views
+
+	column engagement_time_msec
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ee4e5b52-04b7-5ca5-8e50-27b43e99baa6
+		summarizeBy: none
+		sourceColumn: engagement_time_msec
+
+	column duration_sec
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: e9fccf1e-6cfe-586e-bcc0-9dea1ff2ce70
+		summarizeBy: none
+		sourceColumn: duration_sec
+
+	column sessions_with_purchase_event
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 14b75730-9a24-57ef-a77a-93b6fdee9b8f
+		summarizeBy: none
+		sourceColumn: sessions_with_purchase_event
+
+	column purchase_events
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: d87b46a6-fbe1-5af2-af09-d053ce51c134
+		summarizeBy: none
+		sourceColumn: purchase_events
+
+	column sessions_with_kpi_transaction
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 0055ca1d-7990-51b9-8c49-3b27f43324d0
+		summarizeBy: none
+		sourceColumn: sessions_with_kpi_transaction
+
+	column kpi_transactions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 571af2ed-9c8f-584e-bab6-790a2f4055af
+		summarizeBy: none
+		sourceColumn: kpi_transactions
+
+	column kpi_revenue_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: d52b159b-19a1-5924-89f5-c832d42dcea5
+		summarizeBy: none
+		sourceColumn: kpi_revenue_usd
+
+	partition rpt_session_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rpt_session_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"session_date", type date}, {"device_category", type text}, {"session_channel", type text}, {"sessions", Int64.Type}, {"engaged_sessions", Int64.Type}, {"first_sessions", Int64.Type}, {"sessions_without_session_start", Int64.Type}, {"events", Int64.Type}, {"page_views", Int64.Type}, {"engagement_time_msec", Int64.Type}, {"duration_sec", Int64.Type}, {"sessions_with_purchase_event", Int64.Type}, {"purchase_events", Int64.Type}, {"sessions_with_kpi_transaction", Int64.Type}, {"kpi_transactions", Int64.Type}, {"kpi_revenue_usd", type number}}, "en-US")
+				in
+				    Typed

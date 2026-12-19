@@ -1,0 +1,100 @@
+table repeat_purchase
+	lineageTag: cf004682-289c-5f86-82e6-b56f741af3c2
+
+	column purchasers
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 7b67f447-ec21-5008-97bb-e2822a1188f1
+		summarizeBy: none
+		sourceColumn: purchasers
+
+	column kpi_transactions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 488a06d7-19e0-51a9-8f95-6ddccd118ba9
+		summarizeBy: none
+		sourceColumn: kpi_transactions
+
+	column purchasers_1_tx
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 93044297-2e0c-5e90-8d9c-7b6940f29c4c
+		summarizeBy: none
+		sourceColumn: purchasers_1_tx
+
+	column purchasers_2_tx
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 53645fa2-d054-5fad-ac3c-d15011b517f7
+		summarizeBy: none
+		sourceColumn: purchasers_2_tx
+
+	column purchasers_3plus_tx
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: b2019728-48c2-5d22-b385-983bec78f43d
+		summarizeBy: none
+		sourceColumn: purchasers_3plus_tx
+
+	column repeat_purchaser_revenue_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: eb085342-d56f-510d-9b47-49f9f4bdcab3
+		summarizeBy: none
+		sourceColumn: repeat_purchaser_revenue_usd
+
+	column revenue_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: e291e7e6-28ec-5b53-be14-10f98cdaa603
+		summarizeBy: none
+		sourceColumn: revenue_usd
+
+	column second_tx_within_24h
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 6ead5494-4360-54b7-8ccc-05de4e7ba855
+		summarizeBy: none
+		sourceColumn: second_tx_within_24h
+
+	column eligible_30d
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 23630c1f-dcc3-5579-8b93-c5b2b9000e8b
+		summarizeBy: none
+		sourceColumn: eligible_30d
+
+	column repeat_within_30d
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: b8c97514-9bd2-578e-a6cd-4aafe40df2d4
+		summarizeBy: none
+		sourceColumn: repeat_within_30d
+
+	column median_hours_to_2nd_tx
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ccd85ac7-03d1-5761-943b-b0761eb52d1a
+		summarizeBy: none
+		sourceColumn: median_hours_to_2nd_tx
+
+	partition repeat_purchase = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "repeat_purchase.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"purchasers", Int64.Type}, {"kpi_transactions", Int64.Type}, {"purchasers_1_tx", Int64.Type}, {"purchasers_2_tx", Int64.Type}, {"purchasers_3plus_tx", Int64.Type}, {"repeat_purchaser_revenue_usd", type number}, {"revenue_usd", type number}, {"second_tx_within_24h", Int64.Type}, {"eligible_30d", Int64.Type}, {"repeat_within_30d", Int64.Type}, {"median_hours_to_2nd_tx", Int64.Type}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,55 @@
+relationship d806c3ff-94da-50ba-a644-d603e6d75cca
+	fromColumn: rpt_session_daily.session_date
+	toColumn: dim_date.date
+
+relationship a9078f3b-9653-574c-9423-2ae54bfb3e9b
+	fromColumn: rpt_funnel_daily.session_date
+	toColumn: dim_date.date
+
+relationship 2171861d-2ce1-53c6-8bd7-02958781d3c4
+	fromColumn: rpt_revenue_daily.transaction_date
+	toColumn: dim_date.date
+
+relationship 26c85bd8-b4da-5d6a-b1db-0204539be967
+	fromColumn: rpt_acquisition_daily.first_seen_date
+	toColumn: dim_date.date
+
+relationship 58889d56-9151-5f11-a027-ff0720f7ea16
+	fromColumn: rpt_retention_cohort.cohort_date
+	toColumn: dim_date.date
+
+relationship 52b598f1-c552-5b47-9c4f-0898cda664cf
+	fromColumn: rpt_session_daily.device_category
+	toColumn: dim_device.device_category
+
+relationship a61d3a39-b37f-5bd6-91df-66cb797202ab
+	fromColumn: rpt_funnel_daily.device_category
+	toColumn: dim_device.device_category
+
+relationship 36a9c259-cf38-5475-a32e-895d3c2f640c
+	fromColumn: rpt_revenue_daily.device_category
+	toColumn: dim_device.device_category
+
+relationship 3518c4bf-1765-5415-bf77-d111cac7818e
+	fromColumn: rpt_acquisition_daily.first_device_category
+	toColumn: dim_device.device_category
+
+relationship ea821c14-b26a-58d8-b2a6-65b1f556dc54
+	fromColumn: rpt_session_daily.session_channel
+	toColumn: dim_session_channel.session_channel
+
+relationship 609ba20f-88ed-551a-b101-dd3aa4e4dbf7
+	fromColumn: rpt_funnel_daily.session_channel
+	toColumn: dim_session_channel.session_channel
+
+relationship f791a631-97d9-5a3e-bf2b-881158824906
+	fromColumn: rpt_revenue_daily.session_channel
+	toColumn: dim_session_channel.session_channel
+
+relationship ab5cee51-42a0-56ae-b540-e5e5905d3599
+	fromColumn: rpt_acquisition_daily.acquisition_channel
+	toColumn: dim_acquisition_channel.acquisition_channel
+
+relationship 69fe2a44-98dc-590b-9a8c-c40d2de6de4f
+	fromColumn: rpt_revenue_daily.acquisition_channel
+	toColumn: dim_acquisition_channel.acquisition_channel

@@ -1,0 +1,85 @@
+table rpt_revenue_daily
+	lineageTag: 36a1b2c4-43b4-5fd4-884a-8dfb8c50553e
+
+	column transaction_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 47e3f6aa-c23d-5661-855a-aee063cffd47
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+	column device_category
+		dataType: string
+		lineageTag: 4ee8d2ed-939b-5d43-ab56-983bb2ea3ced
+		summarizeBy: none
+		sourceColumn: device_category
+
+	column session_channel
+		dataType: string
+		lineageTag: 23676a35-d364-555b-9129-9282867ef359
+		summarizeBy: none
+		sourceColumn: session_channel
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: be19c4e7-165e-54e9-856a-236dd16fc05f
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	column kpi_transactions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 71e4c615-2342-54a8-b5b3-06d18f275811
+		summarizeBy: none
+		sourceColumn: kpi_transactions
+
+	column kpi_revenue_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 44717a37-be9e-55f0-8f34-68f75eb4eac0
+		summarizeBy: none
+		sourceColumn: kpi_revenue_usd
+
+	column kpi_item_quantity
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 135f491c-2c90-5ecf-b30d-8a079b69e6c2
+		summarizeBy: none
+		sourceColumn: kpi_item_quantity
+
+	column kpi_item_revenue_mismatch
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: cbf48338-40df-5dfb-971c-f55a88789634
+		summarizeBy: none
+		sourceColumn: kpi_item_revenue_mismatch
+
+	column excluded_transactions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 1728bf8f-ff18-5f8b-8d58-f2261c5b934e
+		summarizeBy: none
+		sourceColumn: excluded_transactions
+
+	column excluded_revenue_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 44ca0bd8-267c-55bf-9d2a-5f0b4b5d9ff0
+		summarizeBy: none
+		sourceColumn: excluded_revenue_usd
+
+	partition rpt_revenue_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rpt_revenue_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"transaction_date", type date}, {"device_category", type text}, {"session_channel", type text}, {"acquisition_channel", type text}, {"kpi_transactions", Int64.Type}, {"kpi_revenue_usd", type number}, {"kpi_item_quantity", Int64.Type}, {"kpi_item_revenue_mismatch", Int64.Type}, {"excluded_transactions", Int64.Type}, {"excluded_revenue_usd", type number}}, "en-US")
+				in
+				    Typed

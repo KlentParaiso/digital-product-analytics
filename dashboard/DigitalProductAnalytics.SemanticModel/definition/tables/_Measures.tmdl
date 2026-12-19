@@ -1,0 +1,328 @@
+table _Measures
+	lineageTag: ef2c46c3-3d36-5559-bf43-5bc1d1d5f224
+
+	measure Sessions = SUM(rpt_session_daily[sessions])
+		formatString: #,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: c794cd45-d6cf-5e09-bdee-5563c31e3f4e
+
+	measure 'Engaged Session Rate' = DIVIDE(SUM(rpt_session_daily[engaged_sessions]), [Sessions])
+		formatString: 0.0%
+		displayFolder: 1 Sessions & revenue
+		lineageTag: 48c9ec9f-3e59-52ee-a59e-d57724341aa6
+
+	measure 'Converting Sessions' = SUM(rpt_session_daily[sessions_with_kpi_transaction])
+		formatString: #,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: 47419a9b-d929-56f0-9be4-ae101ce204c1
+
+	measure 'Session Conversion Rate' = DIVIDE([Converting Sessions], [Sessions])
+		formatString: 0.00%
+		displayFolder: 1 Sessions & revenue
+		lineageTag: 74843e9f-b4ae-5d78-9136-ed7092db3cd5
+
+	measure 'Behavioural Purchase Sessions' = SUM(rpt_session_daily[sessions_with_purchase_event])
+		formatString: #,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: d3abd1ea-8851-5d4c-8988-2fc24421356e
+
+	measure 'Purchase Events (behavioural)' = SUM(rpt_session_daily[purchase_events])
+		formatString: #,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: 117163ed-d7b4-58e1-994e-88fb6028a1f2
+
+	measure 'Eligible Transactions' = SUM(rpt_revenue_daily[kpi_transactions])
+		formatString: #,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: 2771ba43-8114-52ae-a8b7-2f0749da7090
+
+	measure 'Revenue (USD)' = SUM(rpt_revenue_daily[kpi_revenue_usd])
+		formatString: \$#,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: f585e865-b1b9-5b44-8418-c00ef9392ad0
+
+	measure 'AOV (USD)' = DIVIDE([Revenue (USD)], [Eligible Transactions])
+		formatString: \$#,0.00
+		displayFolder: 1 Sessions & revenue
+		lineageTag: 04f07ea9-cf13-5baf-89b4-7fbbf9b34ee4
+
+	measure 'Excluded Transactions' = SUM(rpt_revenue_daily[excluded_transactions])
+		formatString: #,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: 999d2e7b-75ea-5ff4-b640-e329ad3c68c7
+
+	measure 'Excluded Revenue (USD)' = SUM(rpt_revenue_daily[excluded_revenue_usd])
+		formatString: \$#,0
+		displayFolder: 1 Sessions & revenue
+		lineageTag: a47a9399-c920-5dea-9db7-24504dca9bb0
+
+	measure 'Users (fixed period)' = CALCULATE(SUM(rpt_kpi_summary[users]), rpt_kpi_summary[period] = "All")
+		formatString: #,0
+		displayFolder: 2 Fixed period
+		lineageTag: 56d8c755-91fd-5243-8cee-01258232a267
+
+	measure 'Purchasers (fixed period)' = CALCULATE(SUM(rpt_kpi_summary[purchasers]), rpt_kpi_summary[period] = "All")
+		formatString: #,0
+		displayFolder: 2 Fixed period
+		lineageTag: 6fc2f7cf-3007-5f56-9170-3db3b230c94d
+
+	measure 'User Conversion (fixed period)' = DIVIDE([Purchasers (fixed period)], [Users (fixed period)])
+		formatString: 0.00%
+		displayFolder: 2 Fixed period
+		lineageTag: 9983016b-65a4-5c81-9e18-0cfce3608d20
+
+	measure 'Period Sessions' = IF(HASONEVALUE(rpt_kpi_summary[period]), SUM(rpt_kpi_summary[sessions]))
+		formatString: #,0
+		displayFolder: 2 Fixed period
+		lineageTag: a7d841c2-d462-5bb9-bc98-0d4e1ca4f5da
+
+	measure 'Period Users' = IF(HASONEVALUE(rpt_kpi_summary[period]), SUM(rpt_kpi_summary[users]))
+		formatString: #,0
+		displayFolder: 2 Fixed period
+		lineageTag: 6301d831-4192-5736-a78d-1646f01adf32
+
+	measure 'Period Purchasers' = IF(HASONEVALUE(rpt_kpi_summary[period]), SUM(rpt_kpi_summary[purchasers]))
+		formatString: #,0
+		displayFolder: 2 Fixed period
+		lineageTag: 67c5bf49-4326-553d-8053-f28d789388e2
+
+	measure 'Period Transactions' = IF(HASONEVALUE(rpt_kpi_summary[period]), SUM(rpt_kpi_summary[kpi_transactions]))
+		formatString: #,0
+		displayFolder: 2 Fixed period
+		lineageTag: 43966faa-a64c-5342-a96c-b88cf2cf1e79
+
+	measure 'Period Revenue (USD)' = IF(HASONEVALUE(rpt_kpi_summary[period]), SUM(rpt_kpi_summary[kpi_revenue_usd]))
+		formatString: \$#,0
+		displayFolder: 2 Fixed period
+		lineageTag: f6bba6af-138d-5115-95e3-02b3eb393ccd
+
+	measure 'Period Session Conversion' = IF(HASONEVALUE(rpt_kpi_summary[period]), DIVIDE(SUM(rpt_kpi_summary[sessions_with_kpi_transaction]), SUM(rpt_kpi_summary[sessions])))
+		formatString: 0.00%
+		displayFolder: 2 Fixed period
+		lineageTag: f565ab87-28d9-58a9-88db-ae93d9e31fa9
+
+	measure 'Period User Conversion' = IF(HASONEVALUE(rpt_kpi_summary[period]), DIVIDE(SUM(rpt_kpi_summary[purchasers]), SUM(rpt_kpi_summary[users])))
+		formatString: 0.00%
+		displayFolder: 2 Fixed period
+		lineageTag: 81d786c0-e412-5471-92bf-ec451b81a44c
+
+	measure 'View Item Sessions' = SUM(rpt_funnel_daily[s1_view_item])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: 4362fcb3-92a4-584c-9ac2-3ae5a8150dbc
+
+	measure 'Add to Cart Sessions' = SUM(rpt_funnel_daily[s2_add_to_cart])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: 5a17bfba-a73b-5696-b4f0-1cda1098a19b
+
+	measure 'Begin Checkout Sessions' = SUM(rpt_funnel_daily[s3_begin_checkout])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: 0c79a73b-614d-57f0-b568-33419f16e27a
+
+	measure 'Shipping Info Sessions' = SUM(rpt_funnel_daily[s3a_add_shipping_info])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: c624d517-2b78-5ba8-b7e9-ed9bb8c0a7f0
+
+	measure 'Payment Info Sessions' = SUM(rpt_funnel_daily[s3b_add_payment_info])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: ab0b7ed7-ecf4-55f4-96c3-c3f9615949e1
+
+	measure 'Purchase Sessions (strict)' = SUM(rpt_funnel_daily[s4_purchase])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: 0b506081-a096-55f5-9695-33977aea110d
+
+	measure 'Strict Purchase Sessions with Eligible Txn' = SUM(rpt_funnel_daily[s4_purchase_kpi])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: 9b9e30f3-ac54-52d9-9af6-0e3d6cdced9e
+
+	measure 'View to Cart %' = DIVIDE([Add to Cart Sessions], [View Item Sessions])
+		formatString: 0.0%
+		displayFolder: 3 Funnel
+		lineageTag: 414cc2f0-9717-5a79-bae4-e415662ab5ef
+
+	measure 'Cart to Checkout %' = DIVIDE([Begin Checkout Sessions], [Add to Cart Sessions])
+		formatString: 0.0%
+		displayFolder: 3 Funnel
+		lineageTag: 94fcf9a6-c563-5e62-96e7-449e415787e7
+
+	measure 'Strict Checkout Completion %' = DIVIDE([Purchase Sessions (strict)], [Begin Checkout Sessions])
+		formatString: 0.0%
+		displayFolder: 3 Funnel
+		lineageTag: dabb2b6d-d512-5397-b6d8-a3125194307f
+
+	measure 'Funnel Sessions' = SWITCH(SELECTEDVALUE(funnel_stage[stage_order]), 1, [View Item Sessions], 2, [Add to Cart Sessions], 3, [Begin Checkout Sessions], 4, [Purchase Sessions (strict)])
+		formatString: #,0
+		displayFolder: 3 Funnel
+		lineageTag: 85db57b4-6468-54e0-8cfd-58ad2b7712fd
+
+	measure 'Checkout Stage Rate' = VAR base = [Begin Checkout Sessions] RETURN DIVIDE(SWITCH(SELECTEDVALUE(checkout_stage[stage_order]), 1, base, 2, [Shipping Info Sessions], 3, [Payment Info Sessions], 4, [Purchase Sessions (strict)]), base)
+		formatString: 0.0%
+		displayFolder: 3 Funnel
+		lineageTag: fd28c008-235b-5569-b26a-881c561bfdc7
+
+	measure 'Mean Checkout to Purchase (min)' = DIVIDE(SUM(rpt_funnel_daily[sum_sec_checkout_to_purchase]), [Purchase Sessions (strict)]) / 60
+		formatString: #,0.0
+		displayFolder: 3 Funnel
+		lineageTag: 97fefdbe-f44e-55a4-a23c-01460c678f67
+
+	measure 'Strict Checkout Sessions (fixed)' = IF(HASONEVALUE(checkout_completion[seg]), SUM(checkout_completion[strict_checkout_sessions]))
+		formatString: #,0
+		displayFolder: 4 Checkout (fixed)
+		lineageTag: a38f8a8e-503b-567d-9f63-353bc69325f0
+
+	measure 'Strict Completion (fixed)' = IF(HASONEVALUE(checkout_completion[seg]), DIVIDE(SUM(checkout_completion[strict_completed_sessions]), SUM(checkout_completion[strict_checkout_sessions])))
+		formatString: 0.0%
+		displayFolder: 4 Checkout (fixed)
+		lineageTag: 98b32dd7-a775-5bb1-b3af-da6d125c974b
+
+	measure 'Strict Completion, Eligible Txn (fixed)' = IF(HASONEVALUE(checkout_completion[seg]), DIVIDE(SUM(checkout_completion[strict_completed_kpi_sessions]), SUM(checkout_completion[strict_checkout_sessions])))
+		formatString: 0.0%
+		displayFolder: 4 Checkout (fixed)
+		lineageTag: 47d1d1a7-5155-52e6-a7dc-c5a629521eab
+
+	measure 'All-Checkout Sessions (fixed)' = IF(HASONEVALUE(checkout_completion[seg]), SUM(checkout_completion[all_checkout_sessions]))
+		formatString: #,0
+		displayFolder: 4 Checkout (fixed)
+		lineageTag: 39b3c5ad-e7ac-568c-909c-b04f8a599401
+
+	measure 'All-Checkout Completion (fixed)' = IF(HASONEVALUE(checkout_completion[seg]), DIVIDE(SUM(checkout_completion[all_completed_sessions]), SUM(checkout_completion[all_checkout_sessions])))
+		formatString: 0.0%
+		displayFolder: 4 Checkout (fixed)
+		lineageTag: 6cd59dc8-dbfc-5ee5-8af6-04abc3e9cbfd
+
+	measure 'Median Checkout to Purchase (s, fixed)' = IF(HASONEVALUE(checkout_completion[seg]), MAX(checkout_completion[median_sec_checkout_to_purchase]))
+		formatString: #,0
+		displayFolder: 4 Checkout (fixed)
+		lineageTag: 4f6efbed-f973-5e5b-972f-4ba56bc6fd56
+
+	measure '7-Day Eligible Users (fixed)' = IF(HASONEVALUE(journey_7d[seg]), SUM(journey_7d[eligible_users]))
+		formatString: #,0
+		displayFolder: 5 Journeys (fixed)
+		lineageTag: ed9a07a1-84bb-5631-8bf5-36f9da1f980b
+
+	measure '7-Day Purchase Rate (fixed)' = IF(HASONEVALUE(journey_7d[seg]), DIVIDE(SUM(journey_7d[purchase_7d]), SUM(journey_7d[eligible_users])))
+		formatString: 0.00%
+		displayFolder: 5 Journeys (fixed)
+		lineageTag: 501d9d7a-5db8-5845-9df5-7f1a85384192
+
+	measure 'Same-Session Purchase Rate (fixed)' = IF(HASONEVALUE(journey_7d[seg]), DIVIDE(SUM(journey_7d[purchase_same_session]), SUM(journey_7d[eligible_users])))
+		formatString: 0.00%
+		displayFolder: 5 Journeys (fixed)
+		lineageTag: 060287ed-750f-50a2-9605-703dff6ed39b
+
+	measure 'Cross-Session Share of 7-Day Buyers (fixed)' = IF(HASONEVALUE(journey_7d[seg]), DIVIDE(SUM(journey_7d[purchase_cross_session]), SUM(journey_7d[purchase_7d])))
+		formatString: 0.0%
+		displayFolder: 5 Journeys (fixed)
+		lineageTag: aabf95d1-06ea-539f-8c04-c500a11848ee
+
+	measure 'Users First Seen' = SUM(rpt_acquisition_daily[users])
+		formatString: #,0
+		displayFolder: 6 Acquisition
+		lineageTag: 10a498dd-45b7-57de-ab91-b494dabdcc44
+
+	measure 'New Users (observed first_visit)' = SUM(rpt_acquisition_daily[users_with_first_visit])
+		formatString: #,0
+		displayFolder: 6 Acquisition
+		lineageTag: 1684190b-4ec0-5031-b864-62ffa1c86961
+
+	measure 'Acquired Purchasers' = SUM(rpt_acquisition_daily[purchasers])
+		formatString: #,0
+		displayFolder: 6 Acquisition
+		lineageTag: 91e46a6d-fa01-5c6c-9d5e-0c91658b8c11
+
+	measure 'Acquisition Purchaser Rate' = DIVIDE([Acquired Purchasers], [Users First Seen])
+		formatString: 0.00%
+		displayFolder: 6 Acquisition
+		lineageTag: 23a3bd3d-01db-5cd6-97eb-96a5d6d5bb4b
+
+	measure 'Acquisition Revenue (USD)' = SUM(rpt_acquisition_daily[kpi_revenue_usd])
+		formatString: \$#,0
+		displayFolder: 6 Acquisition
+		lineageTag: b0c78d59-118c-5757-b814-17e4ca0ca648
+
+	measure 'Revenue per Acquired User (USD)' = DIVIDE([Acquisition Revenue (USD)], [Users First Seen])
+		formatString: \$#,0.00
+		displayFolder: 6 Acquisition
+		lineageTag: a005458d-46df-5538-93cc-4f756ffe7971
+
+	measure 'Acquisition Purchaser Rate (excl. Unknown)' = CALCULATE([Acquisition Purchaser Rate], KEEPFILTERS(dim_acquisition_channel[acquisition_channel] <> "Unknown"))
+		formatString: 0.00%
+		displayFolder: 6 Acquisition
+		lineageTag: 002dacea-a55b-51c6-98e2-a72c140ef1ba
+
+	measure 'Exact D1 Retention (by cohort date)' = DIVIDE(CALCULATE(SUM(rpt_retention_cohort[retained_users]), rpt_retention_cohort[day_n] = 1), CALCULATE(SUM(rpt_retention_cohort[eligible_users]), rpt_retention_cohort[day_n] = 1))
+		formatString: 0.0%
+		displayFolder: 7 Retention
+		lineageTag: 9c148147-cf3d-5c6a-adaa-b3ce61b13ae2
+
+	measure 'Retention Rate' = DIVIDE(SUM(retention_cohort_matrix[retained]), SUM(retention_cohort_matrix[eligible]))
+		formatString: 0.0%
+		displayFolder: 7 Retention
+		lineageTag: f34caab1-6be2-50f5-a1a8-fb378e6d1a54
+
+	measure 'D1-7 Range Retention by Channel (excl. Unknown)' = CALCULATE(DIVIDE(SUM(retention_segments[retained]), SUM(retention_segments[eligible])), retention_segments[window] = "D1-7 range", retention_segments[dim] = "acquisition_channel", KEEPFILTERS(retention_segments[seg] <> "Unknown"))
+		formatString: 0.0%
+		displayFolder: 7 Retention
+		lineageTag: e3448e4f-caf5-5e3a-8632-4501c6f90531
+
+	measure 'D1 exact Retention (all cohorts)' = CALCULATE(DIVIDE(SUM(retention_segments[retained]), SUM(retention_segments[eligible])), retention_segments[dim] = "All", retention_segments[window] = "D1 exact")
+		formatString: 0.00%
+		displayFolder: 7 Retention
+		lineageTag: 8bb7eb99-674b-5aa7-bae7-a5d345092b18
+
+	measure 'D7 exact Retention (all cohorts)' = CALCULATE(DIVIDE(SUM(retention_segments[retained]), SUM(retention_segments[eligible])), retention_segments[dim] = "All", retention_segments[window] = "D7 exact")
+		formatString: 0.00%
+		displayFolder: 7 Retention
+		lineageTag: f203c7a7-98e9-5362-bd0c-aa4dedbc7d16
+
+	measure 'D30 exact Retention (all cohorts)' = CALCULATE(DIVIDE(SUM(retention_segments[retained]), SUM(retention_segments[eligible])), retention_segments[dim] = "All", retention_segments[window] = "D30 exact")
+		formatString: 0.00%
+		displayFolder: 7 Retention
+		lineageTag: d9ee8341-7085-5757-9347-cbe674d9ffbf
+
+	measure 'D1-7 range Retention (all cohorts)' = CALCULATE(DIVIDE(SUM(retention_segments[retained]), SUM(retention_segments[eligible])), retention_segments[dim] = "All", retention_segments[window] = "D1-7 range")
+		formatString: 0.00%
+		displayFolder: 7 Retention
+		lineageTag: 85b5480b-5ba6-5f28-8f75-4cdbfb51d140
+
+	measure 'D1-30 range Retention (all cohorts)' = CALCULATE(DIVIDE(SUM(retention_segments[retained]), SUM(retention_segments[eligible])), retention_segments[dim] = "All", retention_segments[window] = "D1-30 range")
+		formatString: 0.00%
+		displayFolder: 7 Retention
+		lineageTag: 78cfee93-df22-5ec7-891d-1f0200649f43
+
+	measure 'Repeat Purchaser Share' = DIVIDE(SUM(repeat_purchase[purchasers_2_tx]) + SUM(repeat_purchase[purchasers_3plus_tx]), SUM(repeat_purchase[purchasers]))
+		formatString: 0.0%
+		displayFolder: 8 Repeat (fixed)
+		lineageTag: 5f224387-0d28-5382-8a2d-c64f8c80651e
+
+	measure 'Repeat Purchaser Revenue Share' = DIVIDE(SUM(repeat_purchase[repeat_purchaser_revenue_usd]), SUM(repeat_purchase[revenue_usd]))
+		formatString: 0.0%
+		displayFolder: 8 Repeat (fixed)
+		lineageTag: 4652df29-3bc7-5cef-b71d-f077d9f8807a
+
+	measure 'Second Order within 24h Share' = DIVIDE(SUM(repeat_purchase[second_tx_within_24h]), SUM(repeat_purchase[purchasers_2_tx]) + SUM(repeat_purchase[purchasers_3plus_tx]))
+		formatString: 0.0%
+		displayFolder: 8 Repeat (fixed)
+		lineageTag: 76943dfc-ab24-5d22-89ef-cdfb3e8c65c8
+
+	measure '30-Day Repeat Rate (eligible buyers)' = DIVIDE(SUM(repeat_purchase[repeat_within_30d]), SUM(repeat_purchase[eligible_30d]))
+		formatString: 0.0%
+		displayFolder: 8 Repeat (fixed)
+		lineageTag: 673e5ab5-8251-509a-aa6f-cd70f9c875f1
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 9087f72e-6b49-59f9-a578-e1446c3ab724
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})

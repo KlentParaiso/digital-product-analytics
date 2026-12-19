@@ -1,0 +1,130 @@
+table rpt_kpi_summary
+	lineageTag: 92d15101-cecb-5977-95b0-ab87573d41fc
+
+	column period
+		dataType: string
+		lineageTag: 5c590f09-2ed6-5a68-bdf7-b76d23ef4120
+		summarizeBy: none
+		sourceColumn: period
+
+	column events
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 8394d64a-6445-5d36-9317-b9b1e538efc0
+		summarizeBy: none
+		sourceColumn: events
+
+	column users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: a113cba9-5675-5da6-9e8e-21df09d72c0e
+		summarizeBy: none
+		sourceColumn: users
+
+	column sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 55799b71-a4a9-56b9-819a-203921ae702d
+		summarizeBy: none
+		sourceColumn: sessions
+
+	column engaged_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: c8370619-2566-5600-a94d-e3076e8739d7
+		summarizeBy: none
+		sourceColumn: engaged_sessions
+
+	column purchase_events
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: bb157ee2-8821-59e0-8c05-8fe1212dee11
+		summarizeBy: none
+		sourceColumn: purchase_events
+
+	column sessions_with_purchase_event
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: b5b2a5ab-d747-5a52-b779-67c63c850c8f
+		summarizeBy: none
+		sourceColumn: sessions_with_purchase_event
+
+	column sessions_with_kpi_transaction
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ce89bbe9-d5eb-5a27-afde-04104c2bd984
+		summarizeBy: none
+		sourceColumn: sessions_with_kpi_transaction
+
+	column kpi_transactions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: cbecf68a-ecf3-5871-8849-93d4ca3f40b6
+		summarizeBy: none
+		sourceColumn: kpi_transactions
+
+	column kpi_revenue_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 3cbb08dd-2fb6-5110-bfde-3cb43882f784
+		summarizeBy: none
+		sourceColumn: kpi_revenue_usd
+
+	column purchasers
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: e4dd4fa8-64e9-593b-9694-586fdf122d8a
+		summarizeBy: none
+		sourceColumn: purchasers
+
+	column aov_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: a4361ec5-8712-5d5d-900c-d7eb2c70ab53
+		summarizeBy: none
+		sourceColumn: aov_usd
+
+	column engaged_session_rate
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 8cff2abb-bb12-500c-8014-78f8dec4ccdf
+		summarizeBy: none
+		sourceColumn: engaged_session_rate
+
+	column session_conversion_rate
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 0a5d2e82-c9bd-5a48-b5ef-d155df66f581
+		summarizeBy: none
+		sourceColumn: session_conversion_rate
+
+	column user_conversion_rate
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: e41beae6-ea26-52bd-8944-5cadb7362e95
+		summarizeBy: none
+		sourceColumn: user_conversion_rate
+
+	partition rpt_kpi_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rpt_kpi_summary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"period", type text}, {"events", Int64.Type}, {"users", Int64.Type}, {"sessions", Int64.Type}, {"engaged_sessions", Int64.Type}, {"purchase_events", Int64.Type}, {"sessions_with_purchase_event", Int64.Type}, {"sessions_with_kpi_transaction", Int64.Type}, {"kpi_transactions", Int64.Type}, {"kpi_revenue_usd", type number}, {"purchasers", Int64.Type}, {"aov_usd", type number}, {"engaged_session_rate", type number}, {"session_conversion_rate", type number}, {"user_conversion_rate", type number}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,114 @@
+table checkout_completion
+	lineageTag: 3eaac5e1-97ec-57dc-a9b9-b76a52706c77
+
+	column seg
+		dataType: string
+		lineageTag: 40e17cdf-bb6a-5441-94ad-c2dd896a44a7
+		summarizeBy: none
+		sourceColumn: seg
+
+	column all_checkout_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 49d9fff6-a448-5ca9-9bb1-40d338fcd659
+		summarizeBy: none
+		sourceColumn: all_checkout_sessions
+
+	column all_completed_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 2e445561-b5cd-59da-b182-62d9dccd6c94
+		summarizeBy: none
+		sourceColumn: all_completed_sessions
+
+	column all_completed_kpi_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 91c17f4f-b7f9-5c7a-a030-737d8545d206
+		summarizeBy: none
+		sourceColumn: all_completed_kpi_sessions
+
+	column kpi_tx_after_any_checkout
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: dfce67b5-07df-5327-8d3a-f468ce6a5808
+		summarizeBy: none
+		sourceColumn: kpi_tx_after_any_checkout
+
+	column strict_checkout_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 5b303122-cf60-582d-9c19-d7922864b0e0
+		summarizeBy: none
+		sourceColumn: strict_checkout_sessions
+
+	column strict_shipping_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: cded4104-a680-53a0-9469-20f7b69f4fae
+		summarizeBy: none
+		sourceColumn: strict_shipping_sessions
+
+	column strict_payment_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: d382f625-5b93-5f3c-930e-78f5b21c2a15
+		summarizeBy: none
+		sourceColumn: strict_payment_sessions
+
+	column strict_completed_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 4767630a-b812-52cd-a513-c5643d94abc3
+		summarizeBy: none
+		sourceColumn: strict_completed_sessions
+
+	column strict_completed_kpi_sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 2dc749ab-4538-55e1-b610-fc7ed39616ae
+		summarizeBy: none
+		sourceColumn: strict_completed_kpi_sessions
+
+	column kpi_tx_after_strict_checkout
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 649e5a8f-eaed-5e3c-8672-1de72f3603f2
+		summarizeBy: none
+		sourceColumn: kpi_tx_after_strict_checkout
+
+	column median_sec_checkout_to_purchase
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: d945ec3a-c0c1-5314-b01b-f2ec19192690
+		summarizeBy: none
+		sourceColumn: median_sec_checkout_to_purchase
+
+	column p90_sec_checkout_to_purchase
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: d5d95894-ba61-5f8a-bfe0-4777de1cbde1
+		summarizeBy: none
+		sourceColumn: p90_sec_checkout_to_purchase
+
+	partition checkout_completion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "checkout_completion.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"seg", type text}, {"all_checkout_sessions", Int64.Type}, {"all_completed_sessions", Int64.Type}, {"all_completed_kpi_sessions", Int64.Type}, {"kpi_tx_after_any_checkout", Int64.Type}, {"strict_checkout_sessions", Int64.Type}, {"strict_shipping_sessions", Int64.Type}, {"strict_payment_sessions", Int64.Type}, {"strict_completed_sessions", Int64.Type}, {"strict_completed_kpi_sessions", Int64.Type}, {"kpi_tx_after_strict_checkout", Int64.Type}, {"median_sec_checkout_to_purchase", type number}, {"p90_sec_checkout_to_purchase", type number}}, "en-US")
+				in
+				    Typed

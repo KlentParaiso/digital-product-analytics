@@ -1,0 +1,59 @@
+table rpt_retention_cohort
+	lineageTag: b33d4183-d201-50fa-ae11-8ffe46712527
+
+	column cohort_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9ed28b62-52ee-5d75-be7c-e41671f2f15b
+		summarizeBy: none
+		sourceColumn: cohort_date
+
+	column cohort_week
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 57ab509f-40b4-5651-ac5c-f60b139ef3a6
+		summarizeBy: none
+		sourceColumn: cohort_week
+
+	column day_n
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 984cc91a-b003-5313-99f3-7f43ecac894d
+		summarizeBy: none
+		sourceColumn: day_n
+
+	column cohort_users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: c2c6c9c5-ffb2-56ad-9d34-c5c94d1623f2
+		summarizeBy: none
+		sourceColumn: cohort_users
+
+	column eligible_users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 9dec5f0e-0cb7-595d-8869-d25b54742715
+		summarizeBy: none
+		sourceColumn: eligible_users
+
+	column retained_users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 538b25dd-4227-50b1-a995-f34629ca14cb
+		summarizeBy: none
+		sourceColumn: retained_users
+
+	partition rpt_retention_cohort = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rpt_retention_cohort.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"cohort_date", type date}, {"cohort_week", type date}, {"day_n", Int64.Type}, {"cohort_users", Int64.Type}, {"eligible_users", Int64.Type}, {"retained_users", Int64.Type}}, "en-US")
+				in
+				    Typed

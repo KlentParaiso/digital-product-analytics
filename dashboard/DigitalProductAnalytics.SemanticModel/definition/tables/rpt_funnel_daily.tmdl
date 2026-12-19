@@ -1,0 +1,143 @@
+table rpt_funnel_daily
+	lineageTag: 3de1df40-cc1b-5553-ac17-24fbceaaa408
+
+	column session_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cd4675d5-577d-5173-99c9-eb0b45b8e66b
+		summarizeBy: none
+		sourceColumn: session_date
+
+	column device_category
+		dataType: string
+		lineageTag: 90d6274b-a7fe-5511-84c6-59fcb7eef1ac
+		summarizeBy: none
+		sourceColumn: device_category
+
+	column session_channel
+		dataType: string
+		lineageTag: 54dadd57-f24c-5531-8b77-4a97c89d9a36
+		summarizeBy: none
+		sourceColumn: session_channel
+
+	column s1_view_item
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 10c419cd-33b0-5790-81f7-44d9b89bfa8b
+		summarizeBy: none
+		sourceColumn: s1_view_item
+
+	column s2_add_to_cart
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: e7ddf082-d068-5e46-b59b-0d028577c66b
+		summarizeBy: none
+		sourceColumn: s2_add_to_cart
+
+	column s3_begin_checkout
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 599060dd-38bc-58d6-b98d-1519528fc126
+		summarizeBy: none
+		sourceColumn: s3_begin_checkout
+
+	column s3a_add_shipping_info
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 66eb4e2d-42f4-5bb1-914b-0bde793345e5
+		summarizeBy: none
+		sourceColumn: s3a_add_shipping_info
+
+	column s3b_add_payment_info
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 67c282e5-1e88-5c70-afcf-45ccae21725c
+		summarizeBy: none
+		sourceColumn: s3b_add_payment_info
+
+	column s4_purchase
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 553fe1aa-a201-54cc-af54-caf04ca57e88
+		summarizeBy: none
+		sourceColumn: s4_purchase
+
+	column s4_purchase_kpi
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ac4b18fb-242c-540d-ba4c-20f070c58483
+		summarizeBy: none
+		sourceColumn: s4_purchase_kpi
+
+	column sessions_any_add_to_cart
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 3a16f6b8-9a1f-571e-8692-1a316ee0b96d
+		summarizeBy: none
+		sourceColumn: sessions_any_add_to_cart
+
+	column sessions_any_begin_checkout
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: a88ec11d-47fb-519a-8b6d-77858d87abe8
+		summarizeBy: none
+		sourceColumn: sessions_any_begin_checkout
+
+	column sessions_any_purchase
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 370f04f9-edf3-53fe-b344-888758030d8a
+		summarizeBy: none
+		sourceColumn: sessions_any_purchase
+
+	column sessions_purchase_out_of_sequence
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 9dffafd2-d692-57fa-8566-7cbb160871c2
+		summarizeBy: none
+		sourceColumn: sessions_purchase_out_of_sequence
+
+	column sessions_with_timestamp_tie
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 40e7e768-9a8c-5fb7-bbf7-bd9abae9210c
+		summarizeBy: none
+		sourceColumn: sessions_with_timestamp_tie
+
+	column sum_sec_checkout_to_purchase
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: d136bc88-7b1f-52d6-94ff-c4971ff4e16b
+		summarizeBy: none
+		sourceColumn: sum_sec_checkout_to_purchase
+
+	column sum_sec_view_to_purchase
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 3694dd8c-5355-5b83-bcde-e6bfad559266
+		summarizeBy: none
+		sourceColumn: sum_sec_view_to_purchase
+
+	partition rpt_funnel_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rpt_funnel_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"session_date", type date}, {"device_category", type text}, {"session_channel", type text}, {"s1_view_item", Int64.Type}, {"s2_add_to_cart", Int64.Type}, {"s3_begin_checkout", Int64.Type}, {"s3a_add_shipping_info", Int64.Type}, {"s3b_add_payment_info", Int64.Type}, {"s4_purchase", Int64.Type}, {"s4_purchase_kpi", Int64.Type}, {"sessions_any_add_to_cart", Int64.Type}, {"sessions_any_begin_checkout", Int64.Type}, {"sessions_any_purchase", Int64.Type}, {"sessions_purchase_out_of_sequence", Int64.Type}, {"sessions_with_timestamp_tie", Int64.Type}, {"sum_sec_checkout_to_purchase", type number}, {"sum_sec_view_to_purchase", type number}}, "en-US")
+				in
+				    Typed

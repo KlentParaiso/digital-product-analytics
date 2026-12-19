@@ -1,0 +1,94 @@
+table rpt_acquisition_daily
+	lineageTag: ecef8152-c1aa-5e7f-b16a-5c7694d0117c
+
+	column first_seen_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 075c685a-a9e0-5e75-8e27-780ad240bfbb
+		summarizeBy: none
+		sourceColumn: first_seen_date
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: 5b348802-bb11-555a-a550-31a7490e4795
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	column acquisition_medium
+		dataType: string
+		isHidden
+		lineageTag: 09f52ad1-f8c4-551f-a655-41e7ea983e47
+		summarizeBy: none
+		sourceColumn: acquisition_medium
+
+	column first_device_category
+		dataType: string
+		lineageTag: be14d133-a9b6-5091-b976-ebef3dc8e3e5
+		summarizeBy: none
+		sourceColumn: first_device_category
+
+	column users
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 299df639-9a3c-5184-8e0a-7d53e9c0e5ed
+		summarizeBy: none
+		sourceColumn: users
+
+	column users_with_first_visit
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ded9a0cb-ab5b-50f6-9dc0-670c88c6a3c6
+		summarizeBy: none
+		sourceColumn: users_with_first_visit
+
+	column users_without_first_visit
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 9f97eccf-2252-5ed1-b2ab-7f6f6c6c64e6
+		summarizeBy: none
+		sourceColumn: users_without_first_visit
+
+	column sessions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: a3b3e137-f00d-51e6-9544-2e1d5ada3d18
+		summarizeBy: none
+		sourceColumn: sessions
+
+	column purchasers
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: b2e098a0-2b4c-500f-b8f6-39c81f0f18b2
+		summarizeBy: none
+		sourceColumn: purchasers
+
+	column kpi_transactions
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: d2fec4fe-c855-5bed-a049-e7ecbb4f7eed
+		summarizeBy: none
+		sourceColumn: kpi_transactions
+
+	column kpi_revenue_usd
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 5001f751-7bd3-5a69-8fbc-10b0b6c88f52
+		summarizeBy: none
+		sourceColumn: kpi_revenue_usd
+
+	partition rpt_acquisition_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rpt_acquisition_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"first_seen_date", type date}, {"acquisition_channel", type text}, {"acquisition_medium", type text}, {"first_device_category", type text}, {"users", Int64.Type}, {"users_with_first_visit", Int64.Type}, {"users_without_first_visit", Int64.Type}, {"sessions", Int64.Type}, {"purchasers", Int64.Type}, {"kpi_transactions", Int64.Type}, {"kpi_revenue_usd", type number}}, "en-US")
+				in
+				    Typed

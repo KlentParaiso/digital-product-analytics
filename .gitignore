@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+*-key.json
+client_secret*.json
+
+# Local data (raw/user-level data stays in BigQuery)
+data/raw/
+data/interim/
+*.parquet
+
+# Editors / OS / tools
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+Thumbs.db
+.DS_Store
+~$*
+
+# Power BI Project local files (cache.abf holds imported data)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# Logs
+*.log
+
+# Derived data and previews: kept local until the dataset's redistribution terms are confirmed (docs/data_source.md)
+data/powerbi/
+reports/query_outputs/
+reports/figures/
+docs/images/

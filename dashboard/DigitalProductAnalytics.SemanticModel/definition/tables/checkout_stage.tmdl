@@ -1,0 +1,20 @@
+table checkout_stage
+	lineageTag: 0e0ba98c-b098-5410-b904-f623bffd6b44
+
+	column stage
+		dataType: string
+		lineageTag: 90e4f8de-fe47-58b9-b85f-3d0340ac4d16
+		summarizeBy: none
+		sourceColumn: stage
+		sortByColumn: stage_order
+
+	column stage_order
+		dataType: int64
+		isHidden
+		lineageTag: c1f5849f-15be-5f93-9771-f9aa137b3933
+		summarizeBy: none
+		sourceColumn: stage_order
+
+	partition checkout_stage = m
+		mode: import
+		source = #table(type table [stage = text, stage_order = Int64.Type], {{"Checkout", 1}, {"Shipping info", 2}, {"Payment info", 3}, {"Purchase", 4}})
