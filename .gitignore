@@ -22,8 +22,6 @@ data/interim/
 # Editors / OS / tools
 .vscode/
 .idea/
-.claude/
-CLAUDE.md
 Thumbs.db
 .DS_Store
 ~$*

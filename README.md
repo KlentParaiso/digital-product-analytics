@@ -73,7 +73,7 @@ A four-page Power BI dashboard: **Executive Overview**, **Conversion & Checkout*
 the whole three months and do not change with filters.
 
 Screenshots and charts are not published here, because Google's terms for this dataset do not explicitly allow sharing
-material derived from it (see [data rights](#data-limitations-licensing-and-ai-assistance)). The dashboard can be rebuilt
+material derived from it (see [data rights](#data-limitations-and-licensing)). The dashboard can be rebuilt
 locally; page contents and testing steps are in the [dashboard guide](dashboard/README.md).
 
 ## Methodology and technology
@@ -98,7 +98,7 @@ locally; page contents and testing steps are in the [dashboard guide](dashboard/
 | [Dashboard guide](dashboard/README.md) | Opening, refreshing and testing the Power BI project |
 | Phase reports: [profiling](reports/01_profiling_report.md) · [cleaning](reports/02_cleaning_report.md) · [modelling](reports/03_modeling_report.md) | Earlier project stages |
 
-## Data limitations, licensing and AI assistance
+## Data limitations and licensing
 **Limitations**
 - The data is Google's **obfuscated** sample: values are realistic but altered, so figures show patterns, not the store's
   real performance. Some totals do not fully reconcile (for example, more purchases than payment steps).
@@ -115,12 +115,6 @@ locally; page contents and testing steps are in the [dashboard guide](dashboard/
 - Original code and documentation: [MIT License](LICENSE). The licence does not cover the dataset or data derived from
   it. Google, Google Analytics and Power BI are trademarks of their respective owners.
 
-**AI assistance**
-Built with Claude Code (Anthropic) under the author's direction. The AI drafted the SQL, Python, Power BI generator and
-documentation. The author:
-- ran every BigQuery query;
-- tested the dashboard in Power BI Desktop;
-- reviewed the output.
-
+**Checks**
 Every reported number comes from executed queries or from scripts run on their outputs. Automated and manual checks are
 recorded separately in the [validation record](reports/validation_and_testing.md).
